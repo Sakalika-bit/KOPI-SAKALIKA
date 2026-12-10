@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOPI SAKALIKA — Rasa Yang Menyatukan | Coffee Bar, Roastery & Cup Printing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sakalika: {
+              brown: '#5B3A22',
+              dark: '#3A2313',
+              cream: '#F6EFE6',
+              creamDark: '#EBE1D3',
+              olive: '#7A8A5A',
+              gold: '#C9A96B',
+              charcoal: '#241811'
+            }
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Playfair Display', 'serif'],
+            display: ['Playfair Display', 'serif'],
+            sans: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F6EFE6;
+      color: #3A2313;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .subtle-grain {
+      background-image: radial-gradient(rgba(91, 58, 34, 0.055) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5B3A22;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased subtle-grain selection:bg-sakalika-brown selection:text-sakalika-cream">
+
+  <!-- Custom SVG Monogram: Letter R + Coffee Bean + Mountain Peak + Sprout -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+    <symbol id="sakalika-emblem" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2" opacity="0.25"/>
+      <!-- Classic Serif Letter R -->
+      <path d="M46 25 H72 C85 25 94 32 94 44 C94 54 87 61 77 63 L95 92 C97 95 99 96 102 96 V98 H85 L66 65 H56 V92 C56 95 58 96 61 96 V98 H42 V96 C45 96 46 95 46 92 V31 C46 28 45 27 42 27 V25 Z M56 33 V58 H69 C78 58 83 53 83 45.5 C83 37.5 78 33 69 33 Z" fill="currentColor"/>
+      <!-- Coffee Bean Oval on Left -->
+      <path d="M35 44 C21 50 15 65 21 80 C26 93 40 99 52 93 C44 84 41 71 45 57 C48 48 55 41 64 38 C54 37 43 39 35 44 Z" fill="currentColor"/>
+      <!-- Mountain Peak & Sprout Vein Cutout -->
+      <path d="M25 77 L36 60 L44 69 L53 53 C46 63 41 73 39 84 C33 83 28 80 25 77 Z" fill="#F6EFE6"/>
+      <!-- Rising Botanical Sprout Leaf -->
+      <path d="M51 53 C56 42 66 36 77 36 C73 45 64 52 54 55 Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-sakalika-dark text-sakalika-cream px-5 py-3 rounded-full shadow-2xl border border-sakalika-gold/40 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-sakalika-olive animate-pulse"></span>
+      <span id="toast-text">Added to your order</span>
+    </div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-sakalika-cream/95 backdrop-blur-md border-b border-sakalika-brown/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 text-sakalika-brown transition-transform duration-300 group-hover:scale-105">
+            <svg class="w-full h-full"><use href="#sakalika-emblem"/></svg>
+          </div>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-bold tracking-wider text-sakalika-brown leading-none">KOPI SAKALIKA</span>
+            <span class="block text-[10px] sm:text-[11px] tracking-[0.22em] text-sakalika-brown/75 uppercase mt-1 font-semibold">Rasa Yang Menyatukan</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-sakalika-brown/85">
+          <a href="#menu" class="hover:text-sakalika-olive transition-colors">Coffee Bar</a>
+          <a href="#roastery" class="hover:text-sakalika-olive transition-colors">Roasted Beans</a>
+          <a href="#cup-printing" class="hover:text-sakalika-olive transition-colors">Cup Printing</a>
+          <a href="#merch" class="hover:text-sakalika-olive transition-colors">Merch</a>
+          <a href="#visit" class="hover:text-sakalika-olive transition-colors">Showroom</a>
+        </nav>
+
+        <!-- Right Controls: Live Hours + B2B Visit + Cart -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div id="shop-status-badge" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-sakalika-olive/15 border border-sakalika-olive/30 text-[11px] font-semibold text-sakalika-dark">
+            <span id="status-dot" class="w-2 h-2 rounded-full bg-sakalika-olive"></span>
+            <span id="status-label">Open • 08:00–21:00 WIB</span>
+          </div>
+
+          <button onclick="openVisitModal()" class="hidden md:inline-flex items-center px-3.5 py-2 rounded-xl border border-sakalika-brown/30 text-xs font-bold text-sakalika-brown hover:bg-sakalika-brown hover:text-sakalika-cream transition-all">
+            Book Tasting & Samples
+          </button>
+
+          <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="text-xs sm:text-sm font-semibold">Order</span>
+            <span id="cart-count" class="bg-sakalika-gold text-sakalika-dark text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & 3-in-1 Showroom Positioning -->
+  <section class="relative overflow-hidden border-b border-sakalika-brown/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Story & CTAs -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sakalika-brown/10 border border-sakalika-brown/20 text-xs font-semibold text-sakalika-brown">
+            <span class="text-sakalika-olive">●</span> Purist Coffee Bar
+            <span class="opacity-40">•</span> Backyard Micro-Roastery
+            <span class="opacity-40">•</span> Custom Cup Printing Studio
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sakalika-brown leading-[1.08]">
+            Honest Coffee, Freshly Roasted in Our Backyard.
+          </h1>
+
+          <p class="font-display italic text-xl sm:text-2xl text-sakalika-brown/90">
+            “Dari biji pilihan, untuk cerita yang lebih bermakna.”
+          </p>
+
+          <p class="text-sm sm:text-base text-sakalika-dark/80 max-w-2xl leading-relaxed">
+            <strong>KOPI SAKALIKA</strong> is a purist coffee bar and live tasting showroom dedicated to authentic Espresso, Traditional Brew, and Specialty Arabica & Fine Robusta beans—free from sugary blended distractions. Visiting café owners can also inspect live <strong>Manual Sablon & UV Curing</strong> printed cup samples right at our counter.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#menu" class="px-6 py-3.5 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream font-semibold text-xs sm:text-sm shadow-lg shadow-sakalika-brown/20 transition-all">
+              Explore Coffee Menu
+            </a>
+            <a href="#roastery" class="px-6 py-3.5 rounded-xl bg-sakalika-olive hover:bg-sakalika-olive/90 text-white font-semibold text-xs sm:text-sm shadow-md transition-all">
+              Shop Roasted Beans
+            </a>
+            <a href="#cup-printing" class="px-6 py-3.5 rounded-xl bg-white hover:bg-sakalika-creamDark text-sakalika-brown border border-sakalika-brown/25 font-semibold text-xs sm:text-sm transition-all">
+              Custom Cup Printing
+            </a>
+            <button onclick="openVisitModal()" class="px-6 py-3.5 rounded-xl bg-sakalika-gold/25 hover:bg-sakalika-gold/40 text-sakalika-dark border border-sakalika-gold/60 font-bold text-xs sm:text-sm transition-all">
+              Book B2B Tasting & Cup Sample Visit
+            </button>
+          </div>
+
+          <!-- Key Pillars Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sakalika-brown/15 max-w-xl">
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-sakalika-brown">100% Pure</p>
+              <p class="text-[11px] sm:text-xs text-sakalika-dark/70 mt-0.5">No syrups or ice-blended mixes</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-sakalika-brown">Small-Batch</p>
+              <p class="text-[11px] sm:text-xs text-sakalika-dark/70 mt-0.5">Backyard Arabica & Fine Robusta</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-sakalika-brown">500 pcs</p>
+              <p class="text-[11px] sm:text-xs text-sakalika-dark/70 mt-0.5">Low MOQ Custom Cup Printing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Showroom Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-sakalika-brown text-sakalika-cream p-6 sm:p-7 shadow-2xl border border-sakalika-gold/30 overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 w-64 h-64 text-sakalika-cream opacity-[0.06] pointer-events-none">
+              <svg class="w-full h-full"><use href="#sakalika-emblem"/></svg>
+            </div>
+
+            <div class="relative z-10 space-y-5">
+              <div class="flex items-center justify-between border-b border-sakalika-cream/15 pb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-2xl bg-sakalika-cream text-sakalika-brown p-1.5">
+                    <svg class="w-full h-full"><use href="#sakalika-emblem"/></svg>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-sakalika-gold font-bold">Tangerang Showroom</span>
+                    <h2 class="font-serif text-lg font-bold tracking-wide">KOPI SAKALIKA</h2>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-sakalika-olive/30 border border-sakalika-olive text-sakalika-cream text-[11px] font-semibold">
+                  Open 08:00–21:00
+                </span>
+              </div>
+
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-sakalika-dark border border-sakalika-cream/15">
+                <img 
+                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" 
+                  onerror="this.src='https://placehold.co/800x600/3A2313/F6EFE6?text=KOPI+SAKALIKA+SHOWROOM'"
+                  alt="Kopi Sakalika Espresso Bar and Showroom"
+                  class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-sakalika-dark/90 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                  <p class="text-[11px] text-sakalika-gold font-bold uppercase tracking-wider">One Roof Experience</p>
+                  <p class="text-xs sm:text-sm text-sakalika-cream mt-0.5">Sip our pure espresso, cup our backyard roasts, and inspect printed cups in person.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-2.5 rounded-xl bg-sakalika-dark/65 border border-sakalika-cream/10">
+                  <span class="block text-xs font-bold text-sakalika-gold">Coffee Bar</span>
+                  <span class="block text-[10px] text-sakalika-cream/80 mt-0.5">Purist Brews</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-sakalika-dark/65 border border-sakalika-cream/10">
+                  <span class="block text-xs font-bold text-sakalika-gold">Roastery</span>
+                  <span class="block text-[10px] text-sakalika-cream/80 mt-0.5">250g & 1kg B2B</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-sakalika-dark/65 border border-sakalika-cream/10">
+                  <span class="block text-xs font-bold text-sakalika-gold">Cup Print</span>
+                  <span class="block text-[10px] text-sakalika-cream/80 mt-0.5">Sablon & UV</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PURIST COFFEE BAR MENU (B2C & TASTING) -->
+  <section id="menu" class="py-16 sm:py-20 border-b border-sakalika-brown/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-sakalika-olive">Purist Coffee Bar • Zero Syrups or Blended Mixes</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sakalika-brown mt-1">Original Coffee Menu</h2>
+          <p class="text-xs sm:text-sm text-sakalika-dark/75 mt-1 max-w-xl">Crafted to showcase the authentic character of our backyard-roasted beans. Customize your preferred bean origin and serving temperature.</p>
+        </div>
+
+        <!-- Menu Category Tabs -->
+        <div id="menu-tabs" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Coffee Menu Grid -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: BACKYARD MICRO-ROASTERY BEAN STORE (250g B2C & 1kg B2B) -->
+  <section id="roastery" class="py-16 sm:py-20 bg-sakalika-creamDark/50 border-b border-sakalika-brown/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-sakalika-olive">Backyard Micro-Roastery • Roast-to-Order Freshness</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sakalika-brown mt-1">Roasted Coffee Beans</h2>
+          <p class="text-xs sm:text-sm text-sakalika-dark/75 mt-1 max-w-2xl">
+            Available in <strong>250g Home Brewer Pouches</strong> and <strong>1kg Café Partner Wholesale Bags</strong>. Every batch is roasted in our backyard roastery and rested for optimal degassing.
+          </p>
+        </div>
+
+        <!-- Pack Size Filter Toggle -->
+        <div class="inline-flex p-1 rounded-2xl bg-white border border-sakalika-brown/20 self-start">
+          <button onclick="setBeanPackFilter('250g')" id="pack-btn-250g" class="px-4 py-2 rounded-xl text-xs font-bold bg-sakalika-brown text-sakalika-cream transition-all">
+            250g Retail Pack
+          </button>
+          <button onclick="setBeanPackFilter('1kg')" id="pack-btn-1kg" class="px-4 py-2 rounded-xl text-xs font-bold text-sakalika-brown hover:bg-sakalika-brown/10 transition-all">
+            1kg Café Partner (B2B)
+          </button>
+        </div>
+      </div>
+
+      <!-- Roasted Beans Grid -->
+      <div id="beans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3: CUSTOM CUP PRINTING SHOWROOM & INSTANT QUOTE ESTIMATOR -->
+  <section id="cup-printing" class="py-16 sm:py-20 bg-sakalika-brown text-sakalika-cream relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Header -->
+      <div class="max-w-3xl mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-sakalika-gold/20 border border-sakalika-gold/40 text-sakalika-gold text-xs font-bold uppercase tracking-wider">
+          In-House Cup Printing Showroom
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 leading-tight">
+          Custom Printed Cups for Independent Coffee Shops
+        </h2>
+        <p class="text-sm sm:text-base text-sakalika-cream/85 mt-3 leading-relaxed">
+          We operate both <strong>Manual Sablon</strong> and <strong>UV Curing Printing</strong> lines right alongside our coffee shop. Visit our showroom to inspect physical cup thickness, lid fit, and ink sharpness displayed on our shelves before placing your order.
+        </p>
+      </div>
+
+      <!-- Printed Cup Gallery & Sablon vs UV Comparison -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <!-- Sample Card 1: Hot Paper Cups -->
+        <div class="rounded-3xl bg-sakalika-dark/70 border border-sakalika-cream/15 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-sakalika-dark overflow-hidden relative">
+              <img 
+                src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80" 
+                onerror="this.src='https://placehold.co/600x400/3A2313/F6EFE6?text=8oz+%26+12oz+Hot+Paper+Cups'"
+                alt="Custom Printed Hot Paper Cups"
+                class="w-full h-full object-cover opacity-90"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sakalika-brown text-sakalika-gold text-[11px] font-bold">Hot Paper 8oz & 12oz</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl font-bold text-sakalika-cream">Single & Double-Wall Hot Cups</h3>
+              <p class="text-xs text-sakalika-cream/75 mt-1.5 leading-relaxed">
+                Food-grade heat-insulated paper cups ideal for Espresso, Americano, Flat White, and Hot Latte. Matte kraft or crisp white finish.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <span class="inline-block text-[11px] font-semibold text-sakalika-gold">✓ Physical samples on display at shop</span>
+          </div>
+        </div>
+
+        <!-- Sample Card 2: Cold PET / PP Cups -->
+        <div class="rounded-3xl bg-sakalika-dark/70 border border-sakalika-cream/15 overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="aspect-[16/10] bg-sakalika-dark overflow-hidden relative">
+              <img 
+                src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" 
+                onerror="this.src='https://placehold.co/600x400/3A2313/F6EFE6?text=14oz+%26+16oz+Cold+PET+Cups'"
+                alt="Custom Printed Cold PET and PP Cups"
+                class="w-full h-full object-cover opacity-90"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sakalika-olive text-white text-[11px] font-bold">Cold PET / PP 14oz & 16oz</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl font-bold text-sakalika-cream">Crystal Clear PET & Sealer PP Cups</h3>
+              <p class="text-xs text-sakalika-cream/75 mt-1.5 leading-relaxed">
+                Showcase iced espresso crema and layered milk drinks with crack-resistant PET or heat-sealable PP cups.
+              </p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <span class="inline-block text-[11px] font-semibold text-sakalika-gold">✓ Flat & dome lids available</span>
+          </div>
+        </div>
+
+        <!-- Sample Card 3: Sablon vs UV Curing Guide -->
+        <div class="rounded-3xl bg-sakalika-cream text-sakalika-dark p-6 border border-sakalika-gold/40 flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <span class="px-2.5 py-1 rounded-lg bg-sakalika-brown text-sakalika-cream text-[10px] font-bold uppercase tracking-wider">Print Technology Comparison</span>
+            <h3 class="font-serif text-xl font-bold text-sakalika-brown">Manual Sablon vs. UV Curing</h3>
+            
+            <div class="p-3.5 rounded-2xl bg-white border border-sakalika-brown/15">
+              <p class="text-xs font-bold text-sakalika-brown">1. Manual Sablon (Screen Print)</p>
+              <p class="text-[11px] text-sakalika-dark/75 mt-1">Best for <strong>low MOQ (500 pcs)</strong> and bold 1–2 solid brand colors with rich, tactile ink coverage.</p>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white border border-sakalika-brown/15">
+              <p class="text-xs font-bold text-sakalika-olive">2. UV Curing Rotary Printing</p>
+              <p class="text-[11px] text-sakalika-dark/75 mt-1">Best for <strong>crisp fine details, gradients, or full-color logos</strong> with instant UV-light curing and rapid turnaround.</p>
+            </div>
+          </div>
+
+          <button onclick="openVisitModal('Cup Printing Sample Inspection')" class="w-full py-3 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs font-bold transition-all">
+            Inspect Print Samples at Café →
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Custom Cup Quote Estimator -->
+      <div class="bg-sakalika-cream text-sakalika-dark rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl border border-sakalika-gold/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sakalika-brown/15 pb-5 mb-7">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sakalika-olive">B2B Café Owner Tool</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sakalika-brown mt-0.5">Custom Cup Printing Quote Estimator</h3>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-sakalika-olive/15 text-sakalika-olive text-xs font-bold self-start md:self-auto">
+            Free Digital Mockup Included
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Controls (7 cols) -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Step 1: Cup Size & Material -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-sakalika-brown mb-2.5">1. Choose Cup Size & Material</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="updateCupEst('cup', 'Hot Paper Cup 8oz', 650)" data-cup="Hot Paper Cup 8oz" class="est-cup-btn p-3.5 rounded-2xl border-2 border-sakalika-brown bg-sakalika-brown/10 text-left transition-all">
+                  <span class="block text-xs font-bold text-sakalika-brown">Hot Paper Cup 8oz</span>
+                  <span class="block text-[11px] text-sakalika-dark/70">Espresso / Flat White / Cappuccino</span>
+                </button>
+                <button type="button" onclick="updateCupEst('cup', 'Hot Paper Cup 12oz', 780)" data-cup="Hot Paper Cup 12oz" class="est-cup-btn p-3.5 rounded-2xl border border-sakalika-brown/20 bg-white hover:border-sakalika-brown/50 text-left transition-all">
+                  <span class="block text-xs font-bold text-sakalika-brown">Hot Paper Cup 12oz</span>
+                  <span class="block text-[11px] text-sakalika-dark/70">Hot Latte / Americano</span>
+                </button>
+                <button type="button" onclick="updateCupEst('cup', 'Cold PET Cup 14oz', 720)" data-cup="Cold PET Cup 14oz" class="est-cup-btn p-3.5 rounded-2xl border border-sakalika-brown/20 bg-white hover:border-sakalika-brown/50 text-left transition-all">
+                  <span class="block text-xs font-bold text-sakalika-brown">Cold PET Cup 14oz</span>
+                  <span class="block text-[11px] text-sakalika-dark/70">Crystal Clear Iced Coffee</span>
+                </button>
+                <button type="button" onclick="updateCupEst('cup', 'Cold PP Cup 16oz', 600)" data-cup="Cold PP Cup 16oz" class="est-cup-btn p-3.5 rounded-2xl border border-sakalika-brown/20 bg-white hover:border-sakalika-brown/50 text-left transition-all">
+                  <span class="block text-xs font-bold text-sakalika-brown">Cold PP Cup 16oz</span>
+                  <span class="block text-[11px] text-sakalika-dark/70">Durable Cup Sealer / Lid Compatible</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Printing Method & Colors -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-sakalika-brown mb-2.5">2. Printing Method</label>
+                <div class="space-y-2">
+                  <button type="button" onclick="updateCupEst('method', 'Manual Sablon', 0)" data-method="Manual Sablon" class="est-method-btn w-full p-3 rounded-xl border-2 border-sakalika-brown bg-sakalika-brown/10 text-left transition-all">
+                    <span class="block text-xs font-bold text-sakalika-brown">Manual Sablon</span>
+                    <span class="block text-[10px] text-sakalika-dark/70">Tactile solid ink • Low MOQ</span>
+                  </button>
+                  <button type="button" onclick="updateCupEst('method', 'UV Curing Printing', 90)" data-method="UV Curing Printing" class="est-method-btn w-full p-3 rounded-xl border border-sakalika-brown/20 bg-white text-left transition-all">
+                    <span class="block text-xs font-bold text-sakalika-brown">UV Curing Printing</span>
+                    <span class="block text-[10px] text-sakalika-dark/70">High-precision detail (+Rp 90/pc)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-sakalika-brown mb-2.5">3. Logo Colors</label>
+                <div class="space-y-2">
+                  <button type="button" onclick="updateCupEst('colors', '1 Spot Color', 0)" data-colors="1 Spot Color" class="est-colors-btn w-full p-3 rounded-xl border-2 border-sakalika-brown bg-sakalika-brown/10 text-left transition-all">
+                    <span class="block text-xs font-bold text-sakalika-brown">1 Spot Color</span>
+                    <span class="block text-[10px] text-sakalika-dark/70">Classic single-tone brand mark</span>
+                  </button>
+                  <button type="button" onclick="updateCupEst('colors', '2–4 Colors / Full CMYK', 140)" data-colors="2–4 Colors / Full CMYK" class="est-colors-btn w-full p-3 rounded-xl border border-sakalika-brown/20 bg-white text-left transition-all">
+                    <span class="block text-xs font-bold text-sakalika-brown">2–4 Colors / Full CMYK</span>
+                    <span class="block text-[10px] text-sakalika-dark/70">Multi-color artwork (+Rp 140/pc)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Volume Tier -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-sakalika-brown mb-2.5">4. Quantity Tier (Volume Savings)</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" onclick="updateCupEst('qty', 500, 1)" data-qty="500" class="est-qty-btn p-3 rounded-xl border-2 border-sakalika-brown bg-sakalika-brown/10 text-center transition-all">
+                  <span class="block text-sm font-bold text-sakalika-brown">500 pcs</span>
+                  <span class="block text-[10px] text-sakalika-dark/70">Starter MOQ</span>
+                </button>
+                <button type="button" onclick="updateCupEst('qty', 1000, 0.92)" data-qty="1000" class="est-qty-btn p-3 rounded-xl border border-sakalika-brown/20 bg-white text-center transition-all">
+                  <span class="block text-sm font-bold text-sakalika-brown">1,000 pcs</span>
+                  <span class="block text-[10px] text-sakalika-olive font-bold">Save 8%</span>
+                </button>
+                <button type="button" onclick="updateCupEst('qty', 3000, 0.84)" data-qty="3000" class="est-qty-btn p-3 rounded-xl border border-sakalika-brown/20 bg-white text-center transition-all">
+                  <span class="block text-sm font-bold text-sakalika-brown">3,000 pcs</span>
+                  <span class="block text-[10px] text-sakalika-olive font-bold">Save 16%</span>
+                </button>
+                <button type="button" onclick="updateCupEst('qty', 5000, 0.76)" data-qty="5000" class="est-qty-btn p-3 rounded-xl border border-sakalika-brown/20 bg-white text-center transition-all">
+                  <span class="block text-sm font-bold text-sakalika-brown">5,000 pcs</span>
+                  <span class="block text-[10px] text-sakalika-olive font-bold">Save 24%</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Summary Card (5 cols) -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sakalika-brown/20 shadow-md space-y-5">
+            <div class="border-b border-sakalika-brown/15 pb-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sakalika-olive">Instant Quote Summary</span>
+              <h4 id="est-summary-title" class="font-serif text-xl font-bold text-sakalika-brown mt-1">Hot Paper Cup 8oz</h4>
+              <p id="est-summary-meta" class="text-xs text-sakalika-dark/75 mt-1">Manual Sablon • 1 Spot Color • 500 pcs</p>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div class="flex justify-between">
+                <span class="text-sakalika-dark/70">Price per Printed Cup:</span>
+                <strong id="est-unit-price" class="text-sakalika-brown text-sm">Rp 650 / pc</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-sakalika-dark/70">Lead Time Estimate:</span>
+                <strong class="text-sakalika-dark">5–7 Working Days</strong>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-sakalika-dark/70">Digital Logo Proofing:</span>
+                <strong class="text-sakalika-olive">Included Free</strong>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sakalika-creamDark border border-sakalika-brown/15">
+              <span class="block text-[11px] font-semibold text-sakalika-dark/70">Estimated Batch Total</span>
+              <span id="est-total-price" class="font-serif text-3xl font-bold text-sakalika-brown">Rp 325.000</span>
+            </div>
+
+            <button type="button" onclick="addCupQuoteToCart()" class="w-full py-3.5 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs sm:text-sm font-bold shadow-lg transition-all active:scale-95">
+              + Add Custom Cup Inquiry to Cart
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4: OFFICIAL BRANDED MERCHANDISE SHOWCASE -->
+  <section id="merch" class="py-16 sm:py-20 border-b border-sakalika-brown/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-sakalika-olive">Kopi Sakalika Goods</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sakalika-brown mt-1">Official Branded Merchandise</h2>
+        <p class="text-xs sm:text-sm text-sakalika-dark/75 mt-2">Designed in our signature Coffee Brown and Cream palette—available in-store and for online delivery.</p>
+      </div>
+
+      <div id="merch-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: SHOWROOM LOCATION, HOURS & FOOTER -->
+  <footer id="visit" class="bg-sakalika-dark text-sakalika-cream pt-16 pb-24 md:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-sakalika-cream/15">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 text-sakalika-gold">
+              <svg class="w-full h-full"><use href="#sakalika-emblem"/></svg>
+            </div>
+            <div>
+              <span class="block font-serif text-2xl font-bold tracking-wider text-sakalika-cream">KOPI SAKALIKA</span>
+              <span class="block text-xs tracking-[0.22em] text-sakalika-gold uppercase">Rasa Yang Menyatukan</span>
+            </div>
+          </div>
+          <p class="font-display italic text-lg text-sakalika-cream/90">
+            “Dari biji pilihan, untuk cerita yang lebih bermakna.”
+          </p>
+          <p class="text-xs sm:text-sm text-sakalika-cream/75 leading-relaxed max-w-md">
+            A purist coffee bar, backyard micro-roastery, and custom cup printing showroom. Built for coffee enthusiasts who love pure flavors and café founders seeking dependable roasted beans and printed cups.
+          </p>
+        </div>
+
+        <!-- Showroom & Hours -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-sakalika-gold">Visit Our Showroom</h4>
+          <p class="text-xs sm:text-sm text-sakalika-cream/80 leading-relaxed">
+            Jl. Sakalika Roastery No. 18, Buaran<br/>
+            South Tangerang City, Banten — Indonesia
+          </p>
+          <div class="text-xs sm:text-sm text-sakalika-cream/80 space-y-1 pt-1">
+            <p><strong class="text-sakalika-cream">Purist Coffee Bar:</strong> Daily, 08:00 – 21:00 WIB</p>
+            <p><strong class="text-sakalika-cream">B2B Roastery & Print Samples:</strong> Mon–Sat, 10:00 – 17:00 WIB</p>
+          </div>
+          <div class="pt-2">
+            <button onclick="openVisitModal()" class="px-4 py-2.5 rounded-xl bg-sakalika-olive hover:bg-sakalika-olive/90 text-white text-xs font-bold transition-all">
+              Schedule B2B Tasting & Sample Visit
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-bold text-sakalika-gold">Explore</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-sakalika-cream/80">
+            <li><a href="#menu" class="hover:text-sakalika-gold transition-colors">Purist Coffee Bar Menu</a></li>
+            <li><a href="#roastery" class="hover:text-sakalika-gold transition-colors">Backyard Roasted Beans (250g & 1kg)</a></li>
+            <li><a href="#cup-printing" class="hover:text-sakalika-gold transition-colors">Custom Cup Printing Estimator</a></li>
+            <li><a href="#merch" class="hover:text-sakalika-gold transition-colors">Official Branded Merch</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sakalika-cream/60">
+        <p>© 2026 KOPI SAKALIKA. All rights reserved.</p>
+        <button onclick="openSheetSyncModal()" class="text-sakalika-cream/55 hover:text-sakalika-gold underline underline-offset-4 transition-colors">
+          Google Sheets Public Catalog Sync
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-sakalika-cream/95 backdrop-blur-md border-t border-sakalika-brown/20 px-4 py-2.5 flex items-center gap-2.5">
+    <button onclick="openVisitModal()" class="flex-1 py-2.5 px-3 rounded-xl border border-sakalika-brown text-sakalika-brown text-xs font-bold">
+      Book B2B Visit
+    </button>
+    <button onclick="toggleCart(true)" class="flex-1 py-2.5 px-3 rounded-xl bg-sakalika-brown text-sakalika-cream text-xs font-bold flex items-center justify-center gap-2 shadow-md">
+      <span>View Order</span>
+      <span id="mobile-cart-count" class="bg-sakalika-gold text-sakalika-dark px-2 py-0.5 rounded-full text-[11px]">0</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & CART DRAWER                                                  -->
+  <!-- ===================================================================== -->
+
+  <!-- Coffee Drink Customization Modal -->
+  <div id="drink-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sakalika-dark/70 backdrop-blur-xs">
+    <div class="bg-sakalika-cream rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sakalika-brown/20 relative">
+      <button onclick="closeDrinkModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sakalika-brown/10 text-sakalika-brown hover:bg-sakalika-brown hover:text-white">✕</button>
+      <span class="text-[11px] font-bold uppercase tracking-wider text-sakalika-olive" id="dm-cat">Purist Coffee Bar</span>
+      <h3 class="font-serif text-2xl font-bold text-sakalika-brown mt-0.5" id="dm-name">Drink Name</h3>
+      <p class="text-xs text-sakalika-dark/75 mt-1 leading-relaxed" id="dm-desc">Description</p>
+
+      <div class="mt-5 space-y-4">
+        <!-- Bean Origin Choice -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-sakalika-brown mb-2">1. Select Bean Origin</label>
+          <div class="space-y-2" id="dm-bean-options"></div>
+        </div>
+
+        <!-- Temperature / Serving Choice -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-sakalika-brown mb-2">2. Serving Temperature</label>
+          <div class="grid grid-cols-2 gap-2" id="dm-temp-options"></div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-sakalika-brown/15 flex items-center justify-between">
+        <div>
+          <span class="block text-[10px] uppercase tracking-wider text-sakalika-dark/60">Item Price</span>
+          <span id="dm-price" class="font-serif text-2xl font-bold text-sakalika-brown">Rp 0</span>
+        </div>
+        <button onclick="confirmAddDrink()" class="px-6 py-3 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs sm:text-sm font-bold shadow-md transition-all">
+          + Add to Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B Tasting & Cup Sample Visit Modal -->
+  <div id="visit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sakalika-dark/70 backdrop-blur-xs">
+    <div class="bg-sakalika-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-sakalika-brown/20 relative">
+      <button onclick="closeVisitModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sakalika-brown/10 text-sakalika-brown hover:bg-sakalika-brown hover:text-white">✕</button>
+      <span class="text-xs font-bold uppercase tracking-wider text-sakalika-olive">Showroom & Backyard Roastery</span>
+      <h3 class="font-serif text-2xl font-bold text-sakalika-brown mt-1">Book B2B Tasting & Cup Sample Visit</h3>
+      <p class="text-xs text-sakalika-dark/75 mt-1 leading-relaxed">
+        Visit our coffee shop showroom to cup our Special Arabica & Fine Robusta roasts and inspect physical Manual Sablon & UV printed cup samples in person.
+      </p>
+
+      <form onsubmit="submitVisitBooking(event)" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-sakalika-brown mb-1">Your Name *</label>
+            <input type="text" id="vis-name" required placeholder="e.g. Dimas Pratama" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sakalika-brown/25 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sakalika-gold"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sakalika-brown mb-1">Café / Brand Name</label>
+            <input type="text" id="vis-cafe" placeholder="e.g. Kopi Sudut Kota" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sakalika-brown/25 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sakalika-gold"/>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-sakalika-brown mb-1">Session Focus</label>
+          <select id="vis-focus" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sakalika-brown/25 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sakalika-gold">
+            <option value="Full Roastery Cupping & Cup Sample Inspection">Both: Roasted Bean Cupping & Custom Cup Samples</option>
+            <option value="Wholesale Roasted Beans Cupping">Wholesale Roasted Beans (Arabica & Fine Robusta)</option>
+            <option value="Cup Printing Sample Inspection">Custom Cup Printing (Manual Sablon & UV Curing)</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-sakalika-brown mb-1">Preferred Date *</label>
+            <input type="date" id="vis-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sakalika-brown/25 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sakalika-gold"/>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sakalika-brown mb-1">Preferred Time</label>
+            <select id="vis-time" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sakalika-brown/25 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-sakalika-gold">
+              <option>10:00 WIB (Morning Cupping)</option>
+              <option>14:00 WIB (Afternoon Showroom)</option>
+              <option>16:30 WIB (Late Afternoon)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs sm:text-sm font-bold shadow-lg transition-all">
+          Confirm Visit via WhatsApp →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Sheets Public Catalog Sync Config Modal -->
+  <div id="sheets-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-sakalika-dark/70 backdrop-blur-xs">
+    <div class="bg-sakalika-cream rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-sakalika-brown/20 relative">
+      <button onclick="closeSheetSyncModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sakalika-brown/10 text-sakalika-brown hover:bg-sakalika-brown hover:text-white">✕</button>
+      <span class="text-xs font-bold uppercase tracking-wider text-sakalika-olive">Storefront CMS Connector</span>
+      <h3 class="font-serif text-2xl font-bold text-sakalika-brown mt-1">Google Sheets Public Catalog Sync</h3>
+      <p class="text-xs text-sakalika-dark/75 mt-1.5 leading-relaxed">
+        This storefront reads public menu items, roasted bean packs, and cup printing tiers exclusively from the <strong>Public_Catalog</strong> tab of your KOPI SAKALIKA Google Sheet—keeping internal COGS, raw inventory, and production logs completely private.
+      </p>
+
+      <div class="mt-4 p-4 rounded-2xl bg-white border border-sakalika-brown/15 space-y-2 text-xs">
+        <p class="font-bold text-sakalika-brown">Expected Columns in <code>Public_Catalog</code> Tab:</p>
+        <p class="font-mono text-[11px] bg-sakalika-cream p-2 rounded-lg text-sakalika-dark">
+          Item_ID | Section | Category | Name | Price_IDR | Variant_Info | Tasting_Notes | In_Stock
+        </p>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-sakalika-brown mb-1">Published Google Sheet CSV URL (Optional Live Override)</label>
+          <input type="url" id="sheet-csv-url" placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sakalika-brown/25 text-xs focus:outline-none focus:ring-2 focus:ring-sakalika-gold"/>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="saveSheetConfig()" class="flex-1 py-3 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs font-bold">
+            Save & Test Connection
+          </button>
+          <button type="button" onclick="closeSheetSyncModal()" class="px-4 py-3 rounded-xl border border-sakalika-brown/25 text-xs font-bold text-sakalika-brown">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified WhatsApp Order & B2B Inquiry Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-sakalika-dark/65 backdrop-blur-xs"></div>
+    <div class="absolute inset-y-0 right-0 max-w-md w-full bg-sakalika-cream shadow-2xl flex flex-col border-l border-sakalika-brown/20">
+      
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 bg-sakalika-brown text-sakalika-cream flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold">Your Sakalika Order</h3>
+          <p class="text-xs text-sakalika-gold">Coffee Bar Pickup, Roasted Beans & B2B Inquiries</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-sakalika-cream/15 hover:bg-sakalika-cream/25 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <!-- Customer Type Toggle -->
+      <div class="px-6 py-3 bg-sakalika-creamDark/65 border-b border-sakalika-brown/15">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-sakalika-brown/10">
+          <button id="ctype-individual" onclick="setCustomerType('Individual')" class="py-2 rounded-lg text-xs font-bold bg-sakalika-brown text-sakalika-cream shadow-xs transition-all">
+            Individual Coffee Lover
+          </button>
+          <button id="ctype-b2b" onclick="setCustomerType('B2B')" class="py-2 rounded-lg text-xs font-bold text-sakalika-brown hover:bg-sakalika-brown/10 transition-all">
+            Café Owner / B2B Partner
+          </button>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-list" class="flex-1 overflow-y-auto px-6 py-4 space-y-3"></div>
+
+      <!-- WhatsApp Message Preview & Checkout -->
+      <div class="p-5 bg-white border-t border-sakalika-brown/15 space-y-3.5">
+        <div class="space-y-2">
+          <input type="text" id="order-cust-name" oninput="refreshWhatsAppPreview()" placeholder="Your Name *" class="w-full px-3.5 py-2 rounded-xl bg-sakalika-cream/50 border border-sakalika-brown/20 text-xs focus:outline-none focus:ring-2 focus:ring-sakalika-gold"/>
+          <input type="text" id="order-cafe-name" oninput="refreshWhatsAppPreview()" placeholder="Café / Business Name *" class="hidden w-full px-3.5 py-2 rounded-xl bg-sakalika-cream/50 border border-sakalika-brown/20 text-xs focus:outline-none focus:ring-2 focus:ring-sakalika-gold"/>
+          <input type="text" id="order-notes" oninput="refreshWhatsAppPreview()" placeholder="Pickup time, shipping city, or custom logo notes..." class="w-full px-3.5 py-2 rounded-xl bg-sakalika-cream/50 border border-sakalika-brown/20 text-xs focus:outline-none focus:ring-2 focus:ring-sakalika-gold"/>
+        </div>
+
+        <!-- Live Formatted WhatsApp Preview Box -->
+        <details class="rounded-xl bg-sakalika-cream/60 border border-sakalika-brown/15 p-2.5 text-[11px]">
+          <summary class="font-bold text-sakalika-brown cursor-pointer select-none">Preview Formatted WhatsApp Message</summary>
+          <pre id="wa-preview-text" class="mt-2 whitespace-pre-wrap font-sans text-[11px] text-sakalika-dark/80 max-h-28 overflow-y-auto"></pre>
+        </details>
+
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-semibold text-sakalika-dark/70">Estimated Total</span>
+          <span id="cart-total-idr" class="font-serif text-2xl font-bold text-sakalika-brown">Rp 0</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="copyOrderText()" class="col-span-1 py-3 px-2 rounded-xl border border-sakalika-brown/30 text-sakalika-brown hover:bg-sakalika-brown/10 text-xs font-bold transition-all">
+            Copy Text
+          </button>
+          <button type="button" onclick="sendOrderWhatsApp()" class="col-span-2 py-3 px-4 rounded-xl bg-sakalika-olive hover:bg-sakalika-olive/90 text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-1.5 transition-all">
+            <span>Send Order via WhatsApp</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <textarea id="copy-buffer" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    // =========================================================================
+    // 1. PUBLIC STOREFRONT CATALOG DATA (Zero Internal COGS or ERP Clutter)
+    // =========================================================================
+    const COFFEE_MENU = [
+      {
+        id: 'menu-espresso',
+        category: 'Espresso Bar',
+        name: 'Double Espresso Sakalika',
+        basePrice: 20000,
+        badge: 'Purist Signature',
+        desc: '18g freshly ground beans extracted into a rich, syrupy double shot with dense hazelnut crema. Zero sugar.',
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/5B3A22/F6EFE6?text=Double+Espresso',
+        beans: [
+          { name: 'House Arabica Blend', add: 0 },
+          { name: 'Fine Robusta Temanggung', add: 0 },
+          { name: 'Special Single Origin Arabica', add: 4000 }
+        ],
+        temps: [
+          { name: 'Hot Shot', add: 0 },
+          { name: 'Espresso on Ice', add: 0 }
+        ]
+      },
+      {
+        id: 'menu-americano',
+        category: 'Espresso Bar',
+        name: 'Classic Americano',
+        basePrice: 23000,
+        badge: 'Clean & Crisp',
+        desc: 'Double espresso lengthened with purified hot or chilled water for clean aroma and lingering sweetness.',
+        image: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/3A2313/F6EFE6?text=Classic+Americano',
+        beans: [
+          { name: 'House Arabica Blend', add: 0 },
+          { name: 'Special Single Origin Arabica', add: 4000 },
+          { name: 'Fine Robusta Lampung', add: 0 }
+        ],
+        temps: [
+          { name: 'Hot (8oz)', add: 0 },
+          { name: 'Iced (12oz)', add: 2000 }
+        ]
+      },
+      {
+        id: 'menu-latte',
+        category: 'Espresso Bar',
+        name: 'Caffè Latte',
+        basePrice: 28000,
+        badge: 'Silky Microfoam',
+        desc: 'Velvety steamed fresh milk poured over a balanced double espresso—natural milk sweetness with zero syrups.',
+        image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/5B3A22/F6EFE6?text=Caffe+Latte',
+        beans: [
+          { name: 'House Arabica Blend', add: 0 },
+          { name: 'Fine Robusta (Bold Chocolate)', add: 0 },
+          { name: 'Special Single Origin Arabica', add: 4000 }
+        ],
+        temps: [
+          { name: 'Hot (8oz)', add: 0 },
+          { name: 'Iced (12oz)', add: 2000 }
+        ]
+      },
+      {
+        id: 'menu-cappuccino',
+        category: 'Espresso Bar',
+        name: 'Classic Cappuccino',
+        basePrice: 28000,
+        badge: 'Barista Favorite',
+        desc: 'Traditional ratio of bold espresso, steamed fresh milk, and airy microfoam dusted with raw cacao.',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/3A2313/F6EFE6?text=Cappuccino',
+        beans: [
+          { name: 'House Arabica Blend', add: 0 },
+          { name: 'Fine Robusta Temanggung', add: 0 },
+          { name: 'Special Single Origin Arabica', add: 4000 }
+        ],
+        temps: [
+          { name: 'Hot (6oz Classic)', add: 0 },
+          { name: 'Iced Cappuccino', add: 2000 }
+        ]
+      },
+      {
+        id: 'menu-tubruk',
+        category: 'Traditional & Manual Brew',
+        name: 'Kopi Tubruk Tradisional',
+        basePrice: 18000,
+        badge: 'Heritage Brew',
+        desc: 'Authentic Indonesian immersion brew using freshly ground Fine Robusta or Highland Arabica. Bold, full-bodied, aromatic.',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/5B3A22/F6EFE6?text=Kopi+Tubruk',
+        beans: [
+          { name: 'Fine Robusta Temanggung', add: 0 },
+          { name: 'House Arabica Blend', add: 2000 },
+          { name: 'Special Single Origin Arabica', add: 4000 }
+        ],
+        temps: [
+          { name: 'Hot Traditional', add: 0 }
+        ]
+      },
+      {
+        id: 'menu-v60',
+        category: 'Special Single Origin',
+        name: 'V60 Manual Pour-Over',
+        basePrice: 28000,
+        badge: 'Single Origin Harvest',
+        desc: 'Precision hand-poured filter coffee highlighting terroir clarity, floral aromatics, and clean fruit acidity.',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/7A8A5A/F6EFE6?text=V60+Single+Origin',
+        beans: [
+          { name: 'Arabica Gayo Wine / Natural', add: 0 },
+          { name: 'Arabica Java Preanger Washed', add: 0 },
+          { name: 'Arabica Toraja Sapan', add: 2000 }
+        ],
+        temps: [
+          { name: 'Hot Pour-Over', add: 0 },
+          { name: 'Japanese Iced Filter', add: 2000 }
+        ]
+      }
+    ];
+
+    const ROASTED_BEANS = [
+      {
+        id: 'bean-gayo',
+        name: 'Arabica Aceh Gayo Specialty',
+        origin: 'Aceh Gayo, Sumatra • 1,500 MASL',
+        roast: 'Medium Roast',
+        notes: 'Red Apple, Brown Sugar, Clean Spice',
+        price250: 95000,
+        price1kg: 320000,
+        badge: 'Single Origin',
+        image: 'https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/5B3A22/F6EFE6?text=Arabica+Gayo'
+      },
+      {
+        id: 'bean-java',
+        name: 'Arabica Java Preanger Classic',
+        origin: 'West Java • 1,450 MASL • Full Washed',
+        roast: 'Medium Roast',
+        notes: 'Mandarin Citrus, Caramel, Jasmine Tea',
+        price250: 92000,
+        price1kg: 310000,
+        badge: 'Filter & Espresso',
+        image: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/3A2313/F6EFE6?text=Arabica+Java+Preanger'
+      },
+      {
+        id: 'bean-toraja',
+        name: 'Arabica Toraja Sapan Highland',
+        origin: 'North Toraja, Sulawesi • 1,600 MASL',
+        roast: 'Medium-Dark',
+        notes: 'Dark Cacao, Toasted Walnut, Sweet Herbal',
+        price250: 98000,
+        price1kg: 330000,
+        badge: 'Rich Body',
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/5B3A22/F6EFE6?text=Arabica+Toraja'
+      },
+      {
+        id: 'bean-robusta-tmg',
+        name: 'Fine Robusta Temanggung Reserve',
+        origin: 'Temanggung, Central Java • Honey Process',
+        roast: 'Medium-Dark',
+        notes: '70% Dark Chocolate, Roasted Hazelnut, Thick Crema',
+        price250: 75000,
+        price1kg: 245000,
+        badge: 'Fine Robusta',
+        image: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/3A2313/F6EFE6?text=Fine+Robusta+Temanggung'
+      },
+      {
+        id: 'bean-robusta-lpg',
+        name: 'Fine Robusta Lampung Ulubelu',
+        origin: 'Ulubelu, Lampung • Red Cherry Pick',
+        roast: 'Medium-Dark',
+        notes: 'Molasses, Malt, Low Bitterness, Heavy Body',
+        price250: 72000,
+        price1kg: 235000,
+        badge: 'Tubruk & Espresso',
+        image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/5B3A22/F6EFE6?text=Fine+Robusta+Lampung'
+      },
+      {
+        id: 'bean-houseblend',
+        name: 'Sakalika Signature House Blend',
+        origin: '70% Specialty Arabica / 30% Fine Robusta',
+        roast: 'Medium-Dark Espresso',
+        notes: 'Milk Chocolate, Roasted Almond, Syrupy Crema',
+        price250: 85000,
+        price1kg: 265000,
+        badge: 'Café Partner Bestseller',
+        image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/600x450/7A8A5A/F6EFE6?text=Sakalika+House+Blend'
+      }
+    ];
+
+    const MERCH_ITEMS = [
+      {
+        id: 'merch-cap',
+        name: 'Sakalika Heritage Twill Cap',
+        spec: 'Coffee Brown #5B3A22 • Embroidered Monogram',
+        price: 115000,
+        image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/500x500/5B3A22/F6EFE6?text=Sakalika+Cap'
+      },
+      {
+        id: 'merch-tee',
+        name: 'Rasa Yang Menyatukan Heavy Tee',
+        spec: 'Cream #F6EFE6 • 24s Combed Cotton (M / L / XL)',
+        price: 145000,
+        image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/500x500/EBE1D3/5B3A22?text=Sakalika+T-Shirt'
+      },
+      {
+        id: 'merch-tumbler',
+        name: 'Insulated Barista Tumbler 350ml',
+        spec: 'Matte Cream • Double-Wall Stainless 304',
+        price: 185000,
+        image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/500x500/F6EFE6/5B3A22?text=Sakalika+Tumbler'
+      },
+      {
+        id: 'merch-pins',
+        name: 'Enamel Pin & Vinyl Sticker Pack',
+        spec: 'Gold-Plated Emblem Pin + 4 Waterproof Stickers',
+        price: 45000,
+        image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=80',
+        fallback: 'https://placehold.co/500x500/C9A96B/3A2313?text=Pin+%26+Sticker+Pack'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let activeMenuCategory = 'All';
+    let beanPackFilter = '250g';
+    let cart = [];
+    let customerType = 'Individual'; // 'Individual' | 'B2B'
+
+    // Active drink modal selection
+    let activeDrink = null;
+    let selectedBeanIdx = 0;
+    let selectedTempIdx = 0;
+
+    // Cup Printing Estimator state
+    let cupEst = {
+      cup: 'Hot Paper Cup 8oz',
+      baseUnit: 650,
+      method: 'Manual Sablon',
+      methodAddon: 0,
+      colors: '1 Spot Color',
+      colorsAddon: 0,
+      qty: 500,
+      discountMult: 1
+    };
+
+    // =========================================================================
+    // 3. INITIALIZATION & LIVE STATUS
+    // =========================================================================
+    window.onload = function () {
+      updateShopHoursStatus();
+      renderMenuTabs();
+      renderCoffeeMenu();
+      renderRoastedBeans();
+      renderMerchGrid();
+      updateCupEstUI();
+      updateCartUI();
+    };
+
+    function formatIDR(amount) {
+      return 'Rp ' + Math.round(amount).toLocaleString('id-ID');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 2600);
+    }
+
+    function updateShopHoursStatus() {
+      const hour = new Date().getHours();
+      const isOpen = hour >= 8 && hour < 21;
+      const dot = document.getElementById('status-dot');
+      const label = document.getElementById('status-label');
+      if (isOpen) {
+        dot.className = 'w-2 h-2 rounded-full bg-sakalika-olive animate-pulse';
+        label.textContent = 'Open Now • 08:00–21:00 WIB';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-sakalika-gold';
+        label.textContent = 'Closed • Opens 08:00 WIB';
+      }
+    }
+
+    // =========================================================================
+    // 4. PURIST COFFEE BAR MENU
+    // =========================================================================
+    function renderMenuTabs() {
+      const cats = ['All', 'Espresso Bar', 'Traditional & Manual Brew', 'Special Single Origin'];
+      document.getElementById('menu-tabs').innerHTML = cats.map(c => {
+        const active = c === activeMenuCategory;
+        return `
+          <button onclick="setMenuCategory('${c}')" class="whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            active ? 'bg-sakalika-brown text-sakalika-cream shadow-sm' : 'bg-white text-sakalika-brown border border-sakalika-brown/20 hover:bg-sakalika-brown/10'
+          }">
+            ${c}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setMenuCategory(cat) {
+      activeMenuCategory = cat;
+      renderMenuTabs();
+      renderCoffeeMenu();
+    }
+
+    function renderCoffeeMenu() {
+      const items = COFFEE_MENU.filter(m => activeMenuCategory === 'All' || m.category === activeMenuCategory);
+      document.getElementById('menu-grid').innerHTML = items.map(drink => `
+        <div class="group bg-white rounded-3xl overflow-hidden border border-sakalika-brown/15 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] bg-sakalika-creamDark overflow-hidden">
+              <img 
+                src="${drink.image}" 
+                onerror="this.src='${drink.fallback}'"
+                alt="${drink.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sakalika-dark/85 text-sakalika-gold text-[10px] font-bold uppercase tracking-wider">
+                ${drink.badge}
+              </span>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sakalika-olive">${drink.category}</span>
+              <h3 class="font-serif text-xl font-bold text-sakalika-brown mt-0.5">${drink.name}</h3>
+              <p class="text-xs text-sakalika-dark/75 mt-1.5 leading-relaxed">${drink.desc}</p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-3 border-t border-sakalika-brown/10 flex items-center justify-between">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-sakalika-dark/60">From</span>
+              <span class="font-serif text-xl font-bold text-sakalika-brown">${formatIDR(drink.basePrice)}</span>
+            </div>
+            <button onclick="openDrinkModal('${drink.id}')" class="px-4 py-2.5 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs font-bold shadow-xs transition-all active:scale-95">
+              Select Bean & Add
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDrinkModal(drinkId) {
+      activeDrink = COFFEE_MENU.find(d => d.id === drinkId);
+      if (!activeDrink) return;
+      selectedBeanIdx = 0;
+      selectedTempIdx = 0;
+
+      document.getElementById('dm-cat').textContent = activeDrink.category;
+      document.getElementById('dm-name').textContent = activeDrink.name;
+      document.getElementById('dm-desc').textContent = activeDrink.desc;
+
+      renderDrinkModalChoices();
+      const modal = document.getElementById('drink-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderDrinkModalChoices() {
+      document.getElementById('dm-bean-options').innerHTML = activeDrink.beans.map((b, idx) => `
+        <button type="button" onclick="selectDrinkBean(${idx})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
+          idx === selectedBeanIdx ? 'bg-sakalika-brown text-sakalika-cream' : 'bg-white text-sakalika-dark border border-sakalika-brown/20 hover:border-sakalika-brown'
+        }">
+          <span>${b.name}</span>
+          <span>${b.add > 0 ? '+' + formatIDR(b.add) : 'Included'}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('dm-temp-options').innerHTML = activeDrink.temps.map((t, idx) => `
+        <button type="button" onclick="selectDrinkTemp(${idx})" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-center transition-all ${
+          idx === selectedTempIdx ? 'bg-sakalika-olive text-white' : 'bg-white text-sakalika-dark border border-sakalika-brown/20 hover:border-sakalika-olive'
+        }">
+          ${t.name} ${t.add > 0 ? '(+' + formatIDR(t.add) + ')' : ''}
+        </button>
+      `).join('');
+
+      const total = activeDrink.basePrice + activeDrink.beans[selectedBeanIdx].add + activeDrink.temps[selectedTempIdx].add;
+      document.getElementById('dm-price').textContent = formatIDR(total);
+    }
+
+    function selectDrinkBean(idx) {
+      selectedBeanIdx = idx;
+      renderDrinkModalChoices();
+    }
+
+    function selectDrinkTemp(idx) {
+      selectedTempIdx = idx;
+      renderDrinkModalChoices();
+    }
+
+    function confirmAddDrink() {
+      const bean = activeDrink.beans[selectedBeanIdx];
+      const temp = activeDrink.temps[selectedTempIdx];
+      const price = activeDrink.basePrice + bean.add + temp.add;
+
+      addToCart({
+        id: `${activeDrink.id}-${bean.name}-${temp.name}`,
+        section: 'Coffee Bar',
+        name: activeDrink.name,
+        variant: `${bean.name} • ${temp.name}`,
+        unitPrice: price,
+        qty: 1
+      });
+      closeDrinkModal();
+    }
+
+    function closeDrinkModal() {
+      const modal = document.getElementById('drink-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 5. BACKYARD MICRO-ROASTERY BEAN STORE (250g & 1kg)
+    // =========================================================================
+    function setBeanPackFilter(pack) {
+      beanPackFilter = pack;
+      const btn250 = document.getElementById('pack-btn-250g');
+      const btn1kg = document.getElementById('pack-btn-1kg');
+
+      if (pack === '250g') {
+        btn250.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sakalika-brown text-sakalika-cream transition-all';
+        btn1kg.className = 'px-4 py-2 rounded-xl text-xs font-bold text-sakalika-brown hover:bg-sakalika-brown/10 transition-all';
+      } else {
+        btn1kg.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sakalika-brown text-sakalika-cream transition-all';
+        btn250.className = 'px-4 py-2 rounded-xl text-xs font-bold text-sakalika-brown hover:bg-sakalika-brown/10 transition-all';
+      }
+      renderRoastedBeans();
+    }
+
+    function renderRoastedBeans() {
+      document.getElementById('beans-grid').innerHTML = ROASTED_BEANS.map(bean => {
+        const price = beanPackFilter === '250g' ? bean.price250 : bean.price1kg;
+        const packLabel = beanPackFilter === '250g' ? '250g Retail Valve Pouch' : '1kg Café Partner Wholesale Bag';
+
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden border border-sakalika-brown/15 shadow-xs hover:shadow-xl transition-all flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[16/10] bg-sakalika-creamDark overflow-hidden">
+                <img 
+                  src="${bean.image}" 
+                  onerror="this.src='${bean.fallback}'"
+                  alt="${bean.name}"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sakalika-brown text-sakalika-cream text-[10px] font-bold">
+                  ${bean.badge}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-sakalika-cream/95 text-sakalika-brown text-[10px] font-bold">
+                  ${bean.roast}
+                </span>
+              </div>
+
+              <div class="p-5 space-y-2">
+                <p class="text-[11px] font-semibold text-sakalika-olive">${bean.origin}</p>
+                <h3 class="font-serif text-xl font-bold text-sakalika-brown">${bean.name}</h3>
+                <div class="p-2.5 rounded-xl bg-sakalika-cream/80 border border-sakalika-brown/10">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-sakalika-brown/70">Tasting Notes</span>
+                  <span class="text-xs font-semibold text-sakalika-dark">${bean.notes}</span>
+                </div>
+                <p class="text-[11px] text-sakalika-dark/65">✓ Roast-to-order freshness guarantee • Whole Bean or Custom Grind</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-3 border-t border-sakalika-brown/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="block text-[10px] font-bold text-sakalika-olive">${packLabel}</span>
+                  <span class="font-serif text-xl font-bold text-sakalika-brown">${formatIDR(price)}</span>
+                </div>
+                <select id="grind-${bean.id}" class="px-2.5 py-1.5 rounded-lg bg-sakalika-cream border border-sakalika-brown/20 text-[11px] font-semibold text-sakalika-brown">
+                  <option value="Whole Beans">Whole Beans</option>
+                  <option value="Espresso Grind">Espresso Grind</option>
+                  <option value="Filter / Tubruk Grind">Filter / Tubruk</option>
+                </select>
+              </div>
+
+              <button onclick="addBeanToCart('${bean.id}')" class="w-full py-2.5 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs font-bold transition-all active:scale-95">
+                + Add ${beanPackFilter} Pack to Order
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addBeanToCart(beanId) {
+      const bean = ROASTED_BEANS.find(b => b.id === beanId);
+      if (!bean) return;
+      const grind = document.getElementById(`grind-${bean.id}`).value;
+      const price = beanPackFilter === '250g' ? bean.price250 : bean.price1kg;
+
+      if (beanPackFilter === '1kg') {
+        setCustomerType('B2B');
+      }
+
+      addToCart({
+        id: `${bean.id}-${beanPackFilter}-${grind}`,
+        section: 'Roasted Beans',
+        name: bean.name,
+        variant: `${beanPackFilter} Bag • ${grind}`,
+        unitPrice: price,
+        qty: 1
+      });
+    }
+
+    // =========================================================================
+    // 6. CUSTOM CUP PRINTING QUOTE ESTIMATOR
+    // =========================================================================
+    function updateCupEst(field, label, numeric) {
+      if (field === 'cup') {
+        cupEst.cup = label;
+        cupEst.baseUnit = numeric;
+        document.querySelectorAll('.est-cup-btn').forEach(btn => {
+          const active = btn.dataset.cup === label;
+          btn.className = `est-cup-btn p-3.5 rounded-2xl text-left transition-all ${
+            active ? 'border-2 border-sakalika-brown bg-sakalika-brown/10' : 'border border-sakalika-brown/20 bg-white hover:border-sakalika-brown/50'
+          }`;
+        });
+      } else if (field === 'method') {
+        cupEst.method = label;
+        cupEst.methodAddon = numeric;
+        document.querySelectorAll('.est-method-btn').forEach(btn => {
+          const active = btn.dataset.method === label;
+          btn.className = `est-method-btn w-full p-3 rounded-xl text-left transition-all ${
+            active ? 'border-2 border-sakalika-brown bg-sakalika-brown/10' : 'border border-sakalika-brown/20 bg-white'
+          }`;
+        });
+      } else if (field === 'colors') {
+        cupEst.colors = label;
+        cupEst.colorsAddon = numeric;
+        document.querySelectorAll('.est-colors-btn').forEach(btn => {
+          const active = btn.dataset.colors === label;
+          btn.className = `est-colors-btn w-full p-3 rounded-xl text-left transition-all ${
+            active ? 'border-2 border-sakalika-brown bg-sakalika-brown/10' : 'border border-sakalika-brown/20 bg-white'
+          }`;
+        });
+      } else if (field === 'qty') {
+        cupEst.qty = label;
+        cupEst.discountMult = numeric;
+        document.querySelectorAll('.est-qty-btn').forEach(btn => {
+          const active = Number(btn.dataset.qty) === label;
+          btn.className = `est-qty-btn p-3 rounded-xl text-center transition-all ${
+            active ? 'border-2 border-sakalika-brown bg-sakalika-brown/10' : 'border border-sakalika-brown/20 bg-white'
+          }`;
+        });
+      }
+      updateCupEstUI();
+    }
+
+    function updateCupEstUI() {
+      const unitPrice = Math.round((cupEst.baseUnit + cupEst.methodAddon + cupEst.colorsAddon) * cupEst.discountMult);
+      const total = unitPrice * cupEst.qty;
+
+      document.getElementById('est-summary-title').textContent = cupEst.cup;
+      document.getElementById('est-summary-meta').textContent = `${cupEst.method} • ${cupEst.colors} • ${cupEst.qty.toLocaleString('id-ID')} pcs`;
+      document.getElementById('est-unit-price').textContent = `${formatIDR(unitPrice)} / pc`;
+      document.getElementById('est-total-price').textContent = formatIDR(total);
+    }
+
+    function addCupQuoteToCart() {
+      const unitPrice = Math.round((cupEst.baseUnit + cupEst.methodAddon + cupEst.colorsAddon) * cupEst.discountMult);
+      const total = unitPrice * cupEst.qty;
+      setCustomerType('B2B');
+
+      addToCart({
+        id: `cup-${cupEst.cup}-${cupEst.method}-${cupEst.colors}-${cupEst.qty}`,
+        section: 'Custom Cup Printing',
+        name: `Custom Print: ${cupEst.cup}`,
+        variant: `${cupEst.qty.toLocaleString('id-ID')} pcs • ${cupEst.method} • ${cupEst.colors} (${formatIDR(unitPrice)}/pc)`,
+        unitPrice: total,
+        qty: 1
+      });
+      toggleCart(true);
+    }
+
+    // =========================================================================
+    // 7. BRANDED MERCHANDISE GRID
+    // =========================================================================
+    function renderMerchGrid() {
+      document.getElementById('merch-grid').innerHTML = MERCH_ITEMS.map(item => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-sakalika-brown/15 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between">
+          <div>
+            <div class="aspect-square bg-sakalika-creamDark overflow-hidden">
+              <img 
+                src="${item.image}" 
+                onerror="this.src='${item.fallback}'"
+                alt="${item.name}"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-4">
+              <h3 class="font-serif text-lg font-bold text-sakalika-brown">${item.name}</h3>
+              <p class="text-[11px] text-sakalika-dark/70 mt-1">${item.spec}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 pt-2 border-t border-sakalika-brown/10 flex items-center justify-between">
+            <span class="font-serif text-lg font-bold text-sakalika-brown">${formatIDR(item.price)}</span>
+            <button onclick="addMerchToCart('${item.id}')" class="px-3.5 py-2 rounded-xl bg-sakalika-brown hover:bg-sakalika-dark text-sakalika-cream text-xs font-bold transition-all">
+              + Add
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addMerchToCart(merchId) {
+      const m = MERCH_ITEMS.find(x => x.id === merchId);
+      if (!m) return;
+      addToCart({
+        id: m.id,
+        section: 'Branded Merch',
+        name: m.name,
+        variant: m.spec,
+        unitPrice: m.price,
+        qty: 1
+      });
+    }
+
+    // =========================================================================
+    // 8. UNIFIED CART & WHATSAPP ORDER GENERATOR
+    // =========================================================================
+    function addToCart(item) {
+      const existing = cart.find(c => c.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push(item);
+      }
+      updateCartUI();
+      showToast(`Added "${item.name}" to your order`);
+    }
+
+    function changeCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function setCustomerType(type) {
+      customerType = type;
+      const indBtn = document.getElementById('ctype-individual');
+      const b2bBtn = document.getElementById('ctype-b2b');
+      const cafeInput = document.getElementById('order-cafe-name');
+
+      if (type === 'Individual') {
+        indBtn.className = 'py-2 rounded-lg text-xs font-bold bg-sakalika-brown text-sakalika-cream shadow-xs transition-all';
+        b2bBtn.className = 'py-2 rounded-lg text-xs font-bold text-sakalika-brown hover:bg-sakalika-brown/10 transition-all';
+        cafeInput.classList.add('hidden');
+      } else {
+        b2bBtn.className = 'py-2 rounded-lg text-xs font-bold bg-sakalika-brown text-sakalika-cream shadow-xs transition-all';
+        indBtn.className = 'py-2 rounded-lg text-xs font-bold text-sakalika-brown hover:bg-sakalika-brown/10 transition-all';
+        cafeInput.classList.remove('hidden');
+      }
+      refreshWhatsAppPreview();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalIDR = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+
+      document.getElementById('cart-count').textContent = totalItems;
+      document.getElementById('mobile-cart-count').textContent = totalItems;
+      document.getElementById('cart-total-idr').textContent = formatIDR(totalIDR);
+
+      const listEl = document.getElementById('cart-list');
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12">
+            <div class="w-14 h-14 mx-auto text-sakalika-brown/30 mb-3">
+              <svg class="w-full h-full"><use href="#sakalika-emblem"/></svg>
+            </div>
+            <p class="font-serif text-xl font-bold text-sakalika-brown">Your order list is empty</p>
+            <p class="text-xs text-sakalika-dark/65 mt-1">Add purist coffee drinks, roasted beans, merch, or custom cup quotes.</p>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = cart.map((item, idx) => `
+          <div class="p-3.5 rounded-2xl bg-white border border-sakalika-brown/15 flex items-start justify-between gap-3">
+            <div class="flex-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-sakalika-olive">${item.section}</span>
+              <h4 class="font-serif text-base font-bold text-sakalika-brown">${item.name}</h4>
+              <p class="text-[11px] text-sakalika-dark/70">${item.variant}</p>
+              <p class="text-xs font-bold text-sakalika-brown mt-1.5">${formatIDR(item.unitPrice * item.qty)}</p>
+            </div>
+            <div class="flex items-center gap-2 bg-sakalika-cream rounded-xl p-1 border border-sakalika-brown/15">
+              <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white text-sakalika-brown font-bold text-xs hover:bg-sakalika-brown hover:text-white">−</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white text-sakalika-brown font-bold text-xs hover:bg-sakalika-brown hover:text-white">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      refreshWhatsAppPreview();
+    }
+
+    function generateWhatsAppText() {
+      const custName = document.getElementById('order-cust-name').value.trim() || 'Guest';
+      const cafeName = document.getElementById('order-cafe-name').value.trim();
+      const notes = document.getElementById('order-notes').value.trim();
+      const totalIDR = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+
+      const lines = [
+        `Halo *KOPI SAKALIKA*! ☕`,
+        `Pesanan Baru (${customerType === 'B2B' ? 'Café Owner / B2B Partner' : 'Individual Coffee Lover'}):`,
+        ``,
+        `*Nama:* ${custName}`
+      ];
+
+      if (customerType === 'B2B' && cafeName) {
+        lines.push(`*Nama Café / Brand:* ${cafeName}`);
+      }
+
+      lines.push(``, `*Rincian Pesanan:*`);
+      if (cart.length === 0) {
+        lines.push(`(Belum ada item dipilih)`);
+      } else {
+        cart.forEach((item, i) => {
+          lines.push(`${i + 1}. *${item.name}* (${item.qty}x)`);
+          lines.push(`   _${item.variant}_ — ${formatIDR(item.unitPrice * item.qty)}`);
+        });
+      }
+
+      lines.push(``, `*Estimasi Total:* ${formatIDR(totalIDR)}`);
+      if (notes) lines.push(`*Catatan:* ${notes}`);
+      lines.push(``, `_Rasa Yang Menyatukan — Kopi Sakalika_`);
+      return lines.join('\n');
+    }
+
+    function refreshWhatsAppPreview() {
+      document.getElementById('wa-preview-text').textContent = generateWhatsAppText();
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) drawer.classList.remove('hidden');
+      else drawer.classList.add('hidden');
+    }
+
+    function copyOrderText() {
+      if (cart.length === 0) {
+        showToast('Please add items to your order first');
+        return;
+      }
+      const buf = document.getElementById('copy-buffer');
+      buf.value = generateWhatsAppText();
+      buf.select();
+      document.execCommand('copy');
+      showToast('Order summary copied to clipboard!');
+    }
+
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) {
+        showToast('Please add items to your order first');
+        return;
+      }
+      const encoded = encodeURIComponent(generateWhatsAppText());
+      window.open(`https://wa.me/6281234567890?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 9. B2B TASTING & CUP SAMPLE VISIT MODAL + SHEET SYNC MODAL
+    // =========================================================================
+    function openVisitModal(presetFocus) {
+      if (presetFocus) {
+        const sel = document.getElementById('vis-focus');
+        for (let i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === presetFocus) {
+            sel.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      const modal = document.getElementById('visit-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVisitModal() {
+      const modal = document.getElementById('visit-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitVisitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('vis-name').value.trim();
+      const cafe = document.getElementById('vis-cafe').value.trim() || 'Exploring / New Café';
+      const focus = document.getElementById('vis-focus').value;
+      const date = document.getElementById('vis-date').value;
+      const time = document.getElementById('vis-time').value;
+
+      const text = [
+        `Halo *KOPI SAKALIKA*! ☕`,
+        `Saya ingin booking *B2B Tasting & Cup Sample Visit* di showroom:`,
+        ``,
+        `*Nama:* ${name}`,
+        `*Nama Café / Brand:* ${cafe}`,
+        `*Fokus Kunjungan:* ${focus}`,
+        `*Tanggal & Waktu:* ${date} • ${time}`,
+        ``,
+        `Terima kasih!`
+      ].join('\n');
+
+      closeVisitModal();
+      window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openSheetSyncModal() {
+      const modal = document.getElementById('sheets-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSheetSyncModal() {
+      const modal = document.getElementById('sheets-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSheetConfig() {
+      const url = document.getElementById('sheet-csv-url').value.trim();
+      if (!url) {
+        showToast('Using built-in Sakalika public catalog');
+      } else {
+        localStorage.setItem('sakalika_public_sheet_url', url);
+        showToast('Public_Catalog Google Sheet URL saved!');
+      }
+      closeSheetSyncModal();
+    }
+  </script>
+</body>
+</html>
